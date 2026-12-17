@@ -45,7 +45,7 @@ body { color: var(--body-text-color); background-color: var(--background-color);
   font-family: "Inter var", system-ui, -apple-system, sans-serif;
 }
 .heading-color { color: var(--heading-text-color); }
-.post-content a, .related-posts a, .list-pages a, .pagination a {
+.post-content a, .list-pages a, .pagination a {
   border-bottom: 1px solid var(--generic-link-color);
   text-decoration: none;
   color: var(--generic-link-color);
@@ -197,8 +197,19 @@ blockquote {
   padding-left: 1rem;
 }
 
-.related-posts {
-  border-top: 1px solid var(--secondary-color);
+/* No rules of its own: the bold heading and the space above it set it
+   apart, and ul.list's accent line (meant for the home page's post
+   lists) would only separate the heading from its own list. */
+.related-posts ul.list::before {
+  content: none;
+}
+.related-posts ul.list {
+  margin-top: 1rem;
+}
+/* Same list items as the home page, a size smaller: where to go next,
+   not the main event. */
+.related-posts li > a.f4 {
+  font-size: 1.1rem;
 }
 
 blockquote p {
