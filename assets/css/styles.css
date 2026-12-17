@@ -209,7 +209,7 @@ blockquote {
 /* Same list items as the home page, a size smaller: where to go next,
    not the main event. */
 .related-posts li > a.f4 {
-  font-size: 1.1rem;
+  font-size: 1rem;
 }
 
 blockquote p {

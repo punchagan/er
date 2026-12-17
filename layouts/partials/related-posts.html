@@ -27,7 +27,7 @@
 {{- $matches = sort $matches "count" "desc" -}}
 {{- if $matches }}
 <section class="related-posts mt4 pt3">
-  <p class="f5 fw6 heading-color heading-font mb2">Related posts</p>
+  <p class="f4 fw6 heading-color heading-font mb2">Related posts</p>
   <ul class="list pl0">
     {{- range first 5 $matches }}
     {{ partial "post-list-item.html" .page }}
