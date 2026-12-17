@@ -5,11 +5,12 @@
 {{ $formEmailField := .Site.Params.signup_form_email_field }}
 {{ if or $email $formAction }}
 <section class="connect">
-  {{ with $email }}
+  {{/* Blog posts invite replies right after the post (reply.html). */}}
+  {{ if ne .Section "blog" }}{{ with $email }}
   <p class="f5 mb2">
     Feel free to send me an <a href="mailto:{{ . }}" class="link">email</a> with your comments.
   </p>
-  {{ end }}
+  {{ end }}{{ end }}
   {{ if and $formAction $formEmailField }}
   <p class="f5 mb2">Want a weekly digest of these blog posts?</p>
   <form id="signup-form" class="signup-field-group">

@@ -45,7 +45,7 @@ body { color: var(--body-text-color); background-color: var(--background-color);
   font-family: "Inter var", system-ui, -apple-system, sans-serif;
 }
 .heading-color { color: var(--heading-text-color); }
-.post-content a, .list-pages a, .pagination a {
+.post-content a, .related-posts a, .list-pages a, .pagination a {
   border-bottom: 1px solid var(--generic-link-color);
   text-decoration: none;
   color: var(--generic-link-color);
@@ -279,6 +279,28 @@ hr {
   border: 0 none;
   border-top: 1px solid var(--main-color);
 }
+
+/* invitation to reply, right after a post - see layouts/partials/reply.html */
+section.reply {
+  margin: 2.5rem 0 0;
+  padding: 1rem 1.25rem;
+  background-color: var(--aside-background);
+  border-left: 0.25rem solid var(--main-color);
+  border-radius: 4px;
+}
+section.reply p { margin: 0 0 0.75rem; }
+section.reply p:last-child { margin-bottom: 0; }
+section.reply a.reply-button,
+section.reply a.reply-button:hover {
+  display: inline-block;
+  background-color: var(--main-color);
+  color: var(--logo-text-color);
+  border: 0 none;
+  border-radius: 0.25rem;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.85rem;
+}
+section.reply a.reply-button:hover { opacity: 0.85; }
 
 /* newsletter signup form - see layouts/partials/connect.html */
 .signup-field-group {

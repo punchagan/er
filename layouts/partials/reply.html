@@ -1,0 +1,16 @@
+{{/* An invitation to reply by email, placed right after a post, where a
+     reader who wants to answer still is.  The subject names the post, so
+     replies say which post they are about.  urlquery writes a space as
+     "+", which mail clients show as is, hence %20.  No-op without
+     .Site.Params.email. */}}
+{{ with .Site.Params.email }}
+{{ $subject := replace (urlquery (printf "Re: %s" $.Title)) "+" "%20" }}
+<section class="reply">
+  <p>
+    If something here sparked a thought, I'd love to hear it!
+  </p>
+  <p>
+    <a class="reply-button" href="{{ printf "mailto:%s?subject=%s" . $subject | safeURL }}">Reply by email</a>
+  </p>
+</section>
+{{ end }}

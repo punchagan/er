@@ -14,10 +14,12 @@
       {{ end }}
     </p>
     <div class="lh-copy post-content prose">{{ .Content }}</div>
-    {{ if eq .Section "blog" }}{{ partial "related-posts.html" . }}{{ end }}
+    {{ if eq .Section "blog" }}{{ partial "reply.html" . }}{{ end }}
   </section>
 
   {{ partial "connect" . }}
+  {{/* After the invitations to reply and subscribe: where to go next. */}}
+  {{ if eq .Section "blog" }}{{ partial "related-posts.html" . }}{{ end }}
 </main>
 {{ partial "table-of-contents" . }}
 
