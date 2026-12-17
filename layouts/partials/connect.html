@@ -4,7 +4,9 @@
 {{ $formNameField := .Site.Params.signup_form_name_field }}
 {{ $formEmailField := .Site.Params.signup_form_email_field }}
 {{ if or $email $formAction }}
-<section class="connect">
+{{/* After the reply box (reply.html, blog posts with an email set), which
+     carries the accent line instead. */}}
+<section class="connect{{ if and (eq .Section "blog") $email }} after-reply{{ end }}">
   {{/* Blog posts invite replies right after the post (reply.html). */}}
   {{ if ne .Section "blog" }}{{ with $email }}
   <p class="f5 mb2">

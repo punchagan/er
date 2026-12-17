@@ -293,7 +293,8 @@ hr {
 
 /* invitation to reply, right after a post - see layouts/partials/reply.html */
 section.reply {
-  margin: 2.5rem 0 0;
+  position: relative;
+  margin: 4rem 0 0;
   padding: 1rem 1.25rem;
   background-color: var(--aside-background);
   border-left: 0.25rem solid var(--main-color);
@@ -312,6 +313,20 @@ section.reply a.reply-button:hover {
   font-size: 0.85rem;
 }
 section.reply a.reply-button:hover { opacity: 0.85; }
+/* The accent line marks where the post ends, so it moves from the signup
+   (section.connect::before) to above the reply box.  left offsets the
+   box's border, to line up with its outer edge. */
+section.reply::before {
+  position: absolute;
+  content: "";
+  top: -2rem;
+  left: -0.25rem;
+  height: 1px;
+  width: 30%;
+  background-color: var(--generic-link-color);
+}
+section.connect.after-reply { margin-top: 3rem; }
+section.connect.after-reply::before { content: none; }
 
 /* newsletter signup form - see layouts/partials/connect.html */
 .signup-field-group {
