@@ -6,7 +6,7 @@
 {{ with .Site.Params.email }}
 {{ $subject := replace (urlquery (printf "Re: %s" $.Title)) "+" "%20" }}
 <section class="reply">
-  <p>
+  <p class="prose lh-copy">
     If something here sparked a thought, I'd love to hear it!
   </p>
   <p>
