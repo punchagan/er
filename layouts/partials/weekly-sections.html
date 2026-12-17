@@ -1,0 +1,13 @@
+{{- /* The section headings of a weekly post, as a slice of plain strings.
+       Sections are <h2>s; older weeklies, exported with H:0, have them as
+       list items instead - the first paragraph of each.  Used for the
+       link preview (open_graph.html) and the newsletter's preview text. */ -}}
+{{- $found := findRESubmatch `(?s)<h2[^>]*>(.*?)</h2>` .Content -}}
+{{- if not $found -}}
+  {{- $found = findRESubmatch `(?s)<li>\s*<p>(.*?)</p>` .Content -}}
+{{- end -}}
+{{- $heads := slice -}}
+{{- range $found -}}
+  {{- $heads = $heads | append (index . 1 | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace) -}}
+{{- end -}}
+{{- return $heads -}}
