@@ -505,6 +505,9 @@ label#switch_mode .icon-moon {
 
 .post-tags a.link {
   color: var(--body-text-color);
+  /* Regular weight, not the tag cloud's 800: next to a post's title, bold
+     tags competed with it. */
+  font-weight: 400;
 }
 
 .post-tags a.link:hover {
