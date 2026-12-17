@@ -44,6 +44,11 @@ body { color: var(--body-text-color); background-color: var(--background-color);
 .prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
   font-family: "Inter var", system-ui, -apple-system, sans-serif;
 }
+/* Section headings a step above the text, not the browser's large
+   defaults: they mark sections, and a weekly's sections are often only a
+   line or two long. */
+.prose h2 { font-size: 1.2rem; margin: 2.25rem 0 0.5rem; }
+.prose h3 { font-size: 1.05rem; margin: 1.75rem 0 0.4rem; }
 .heading-color { color: var(--heading-text-color); }
 .post-content a, .list-pages a, .pagination a {
   border-bottom: 1px solid var(--generic-link-color);
